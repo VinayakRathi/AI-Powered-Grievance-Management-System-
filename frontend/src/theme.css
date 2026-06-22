@@ -1,0 +1,62 @@
+/* theme.css – Global dark theme with glassmorphism */
+:root {
+  /* Color palette */
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --primary-blue: #3b82f6;
+  --success-green: #22c55e;
+  --warning-yellow: #f59e0b;
+  --danger-red: #ef4444;
+  --text-white: #f8fafc;
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Apply dark background globally */
+body.dark-theme {
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(30, 41, 59, 0.6); /* --card-bg with opacity */
+  border-radius: 0.75rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Button styling */
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: var(--text-white);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: #2563eb; /* slightly darker */
+}
+
+/* Utility classes for animations */
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
